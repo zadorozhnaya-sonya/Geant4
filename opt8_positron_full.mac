@@ -1,0 +1,24 @@
+# ============================================================
+#  Задание 3: Скан отклика для позитронов 3 МэВ (8 ФЭУ)
+# ============================================================
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run/printProgress 500
+/run/initialize
+
+# (Команды настройки ФЭУ мы убрали, чтобы сработала дефолтная конфигурация 8 ФЭУ)
+
+# --- Настройка позитронов ---
+/gps/particle e+
+/gps/energy 3 MeV
+/gps/ang/type iso
+/gps/pos/type Point
+
+/control/alias NEV 2000
+
+# Сканы (префикс opt8_pos3MeV_)
+/control/foreach scan_pos3_z.mac Z "-250 -200 -150 -100 -50 0 50 100 150 200 250"
+/control/foreach scan_pos3_r0.mac R "0 40 80 120 160 200 240 280 320 360 380"
+/control/foreach scan_pos3_r45.mac R "0 40 80 120 160 200 240 280 320 360 380"

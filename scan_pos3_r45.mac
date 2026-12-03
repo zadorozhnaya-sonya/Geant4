@@ -1,0 +1,3 @@
+/gps/pos/centre {R}*0.70710678 {R}*0.70710678 0 mm
+/analysis/setFileName opt8_pos3MeV_r45_{R}
+/run/beamOn {NEV}

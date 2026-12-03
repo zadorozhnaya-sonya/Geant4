@@ -1,0 +1,28 @@
+# ============================================================
+#  П.5 (Вариант 2): 16 ФЭУ (8 на торец), радиус 270 мм
+# ============================================================
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run/printProgress 500
+/run/initialize
+
+/det/lightYieldScale 1
+
+# --- ГЕОМЕТРИЯ ДЛЯ 16 ФЭУ ---
+/det/pmt/nPerSide 8
+/det/pmt/ringRadius 270 mm
+# ----------------------------
+
+/gps/particle e-
+/gps/energy 1 MeV
+/gps/ang/type iso
+/gps/pos/type Point
+
+/control/alias NEV 2000
+
+# Сканы с новым префиксом "opt16_"
+/control/foreach scan_opt16_z.mac Z "-250 -200 -150 -100 -50 0 50 100 150 200 250"
+/control/foreach scan_opt16_r0.mac R "0 40 80 120 160 200 240 280 320 360 380"
+/control/foreach scan_opt16_r45.mac R "0 40 80 120 160 200 240 280 320 360 380"

@@ -1,0 +1,44 @@
+# Значения R: 0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 380
+/gps/pos/centre 0 0 0 mm
+/analysis/setFileName opt16_p1_r45_0
+/run/beamOn {NEV}
+
+/gps/pos/centre 28.28 28.28 0 mm
+/analysis/setFileName opt16_p1_r45_40
+/run/beamOn {NEV}
+
+/gps/pos/centre 56.57 56.57 0 mm
+/analysis/setFileName opt16_p1_r45_80
+/run/beamOn {NEV}
+
+/gps/pos/centre 84.85 84.85 0 mm
+/analysis/setFileName opt16_p1_r45_120
+/run/beamOn {NEV}
+
+/gps/pos/centre 113.14 113.14 0 mm
+/analysis/setFileName opt16_p1_r45_160
+/run/beamOn {NEV}
+
+/gps/pos/centre 141.42 141.42 0 mm
+/analysis/setFileName opt16_p1_r45_200
+/run/beamOn {NEV}
+
+/gps/pos/centre 169.71 169.71 0 mm
+/analysis/setFileName opt16_p1_r45_240
+/run/beamOn {NEV}
+
+/gps/pos/centre 198.00 198.00 0 mm
+/analysis/setFileName opt16_p1_r45_280
+/run/beamOn {NEV}
+
+/gps/pos/centre 226.27 226.27 0 mm
+/analysis/setFileName opt16_p1_r45_320
+/run/beamOn {NEV}
+
+/gps/pos/centre 254.56 254.56 0 mm
+/analysis/setFileName opt16_p1_r45_360
+/run/beamOn {NEV}
+
+/gps/pos/centre 268.70 268.70 0 mm
+/analysis/setFileName opt16_p1_r45_380
+/run/beamOn {NEV}

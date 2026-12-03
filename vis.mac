@@ -1,0 +1,54 @@
+# ============================================================
+#  Визуализация (выполняется автоматически при запуске ./spectrometer без аргументов)
+# ============================================================
+/control/verbose 2
+/run/verbose 1
+/run/numberOfThreads 1
+/run/initialize
+
+# --- Источник: электрон 1 МэВ, изотропно, из центра мишени ---
+/gps/particle e-
+/gps/energy 1 MeV
+/gps/ang/type iso
+/gps/pos/type Point
+/gps/pos/centre 0 0 0 mm
+
+# --- Световыход уменьшен в 50 раз, чтобы были видны отдельные фотоны.
+#     ТОЛЬКО ДЛЯ ПРОСМОТРА! Для полного числа фотонов: /det/lightYieldScale 1
+/det/lightYieldScale 0.02
+
+# --- Сцена ---
+/vis/open OGL 900x900-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+/vis/viewer/set/style surface
+/vis/viewer/set/hiddenMarker true
+/vis/viewer/set/viewpointThetaPhi 75 20 deg
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/zoom 1.1
+# Разрез плоскостью y = 0, чтобы видеть ФЭУ и мишень внутри
+# /vis/viewer/set/cutawayMode intersection
+# /vis/viewer/addCutawayPlane 0 0 0 m 0 1 0
+
+# --- Траектории, цвет по типу частицы ---
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set e- red
+/vis/modeling/trajectories/drawByParticleID-0/set e+ blue
+/vis/modeling/trajectories/drawByParticleID-0/set gamma yellow
+/vis/modeling/trajectories/drawByParticleID-0/set opticalphoton green
+/vis/modeling/trajectories/drawByParticleID-0/default/setDrawStepPts false
+
+# Скрыть оптические фотоны (показать только e-/gamma): раскомментировать
+# /vis/filtering/trajectories/create/particleFilter photonFilter
+# /vis/filtering/trajectories/photonFilter/add opticalphoton
+# /vis/filtering/trajectories/photonFilter/invert true
+
+/vis/scene/add/axes 0 0 0 20 cm
+/vis/scene/endOfEventAction accumulate 5
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+
+# Запуск: /run/beamOn 1
+# Сдвинуть точку: /gps/pos/centre 0 0 200 mm

@@ -1,0 +1,27 @@
+# ============================================================
+#  Задание 5: Сравнение базовой (8 ФЭУ) и оптимальной (14 ФЭУ)
+# ============================================================
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run/printProgress 5000
+/run/initialize
+
+# --- НАСТРОЙКА ГЕНЕРАТОРА (Равномерный объем) ---
+/gps/particle e+
+/gps/energy 1.0 MeV
+/gps/ang/type iso
+/gps/pos/type Volume
+/gps/pos/shape Cylinder
+/gps/pos/radius 390 mm
+/gps/pos/halfz 255 mm
+/gps/pos/centre 0 0 0 mm
+
+/control/alias NEV 20000
+
+# --- Конфигурация 2: Оптимальная (14 ФЭУ: 1 в центре + 6 на кольце) ---
+/det/pmt/nPerSide 7
+/det/pmt/ringRadius 270 mm
+/analysis/setFileName task5_opt_14pmt
+/run/beamOn {NEV}

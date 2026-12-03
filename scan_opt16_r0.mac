@@ -1,0 +1,3 @@
+/gps/pos/centre {R} 0 0 mm
+/analysis/setFileName opt16_p1_r0_{R}
+/run/beamOn {NEV}

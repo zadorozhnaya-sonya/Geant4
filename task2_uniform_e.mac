@@ -1,0 +1,31 @@
+# ============================================================
+#  Задание 2: Равномерная регистрация e- 1 МэВ в объеме мишени
+# ============================================================
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run/printProgress 1000
+/run/initialize
+
+# --- НАСТРОЙКА ГЕНЕРАТОРА (GPS) ---
+/gps/particle e-
+/gps/energy 1 MeV
+/gps/ang/type iso
+
+# Тип источника: объем
+/gps/pos/type Volume
+/gps/pos/shape Cylinder
+
+# Размеры взяты из DetectorConstruction.hh (fTargetR = 390, fTargetHalfZ = 255)
+/gps/pos/radius 390 mm
+/gps/pos/halfz 255 mm
+
+# Центр цилиндра
+/gps/pos/centre 0 0 0 mm
+
+# Задаем имя выходного файла
+/analysis/setFileName task2_uniform_e_1MeV
+
+# Количество событий
+/run/beamOn 10000
